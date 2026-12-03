@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apex Legends: all Legends and abilities</title>
+<style>
+:root{--bg:#f3f1ee;--card:#fff;--ink:#1c1b1a;--mute:#5d5a56;--line:#dcd8d3;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#15161a;--card:#1f2127;--ink:#eceae6;--mute:#a4a19b;--line:#33363e;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:20px 16px 48px}
+main{max-width:1100px;margin:0 auto}
+h1{font:800 clamp(30px,6vw,52px)/1.05 "Arial Narrow","Franklin Gothic Medium",Impact,sans-serif;letter-spacing:.01em;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px;max-width:60ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.bar button,.bar input{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px}
+.bar button{cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar input{flex:1;min-width:150px;border-radius:8px}
+:focus-visible{outline:3px solid #3aa6c9;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:6px;padding:16px}
+.head{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.pic{width:76px;height:76px;flex:none;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 34px "Arial Narrow",Impact,sans-serif;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.head h2{margin:0;font:700 22px/1.1 "Arial Narrow","Franklin Gothic Medium",sans-serif}
+.cls{color:var(--c);font-weight:600;font-size:14px;filter:brightness(.85)}
+@media (prefers-color-scheme:dark){.cls{filter:none}}
+dl{margin:0}
+dt{font-weight:700;margin-top:10px}
+dt small{display:inline-block;font-weight:600;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:1px}
+dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+.note{margin-top:28px;color:var(--mute);font-size:14px;max-width:70ch}
+.empty{color:var(--mute);padding:20px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Apex Legends: every Legend</h1>
+<p class="sub">28 Legends, each with a tactical, a passive and an ultimate. Filter by class or search by name or ability.</p>
+<div class="bar" id="bar" role="group" aria-label="Filters"></div>
+<div class="grid" id="grid"></div>
+<p class="note">Legend portraits are served from <a href="https://apexlegends.wiki.gg/wiki/Category:Legend_images" target="_blank" rel="noopener">The Apex Legends Wiki</a>. Apex Legends and all character artwork are the property of their respective owners. Abilities can change with balance patches and reworks, so check the in-game Legend screen for current values. Some newer Legend ability details may need verification.</p>
+</main>
+<script>
+const IMG = {
+  "Bangalore":"https://apexlegends.wiki.gg/images/Portrait_Bangalore_square.png",
+  "Fuse":"https://apexlegends.wiki.gg/images/Portrait_Fuse_square.png",
+  "Ash":"https://apexlegends.wiki.gg/images/Portrait_Ash_square.png",
+  "Mad Maggie":"https://apexlegends.wiki.gg/images/Portrait_Mad_Maggie_square.png",
+  "Ballistic":"https://apexlegends.wiki.gg/images/Portrait_Ballistic_square.png",
+  "Octane":"https://apexlegends.wiki.gg/images/Portrait_Octane_square.png",
+  "Pathfinder":"https://apexlegends.wiki.gg/images/Portrait_Pathfinder_square.png",
+  "Wraith":"https://apexlegends.wiki.gg/images/Portrait_Wraith_square.png",
+  "Valkyrie":"https://apexlegends.wiki.gg/images/Portrait_Valkyrie_square.png",
+  "Revenant":"https://apexlegends.wiki.gg/images/Portrait_Revenant_square.png",
+  "Horizon":"https://apexlegends.wiki.gg/images/Portrait_Horizon_square.png",
+  "Alter":"https://apexlegends.wiki.gg/images/Portrait_Alter_square.png",
+  "Axle":"https://apexlegends.wiki.gg/images/Portrait_Axle_square.png",
+  "Bloodhound":"https://apexlegends.wiki.gg/images/Portrait_Bloodhound_square.png",
+  "Crypto":"https://apexlegends.wiki.gg/images/Portrait_Crypto_square.png",
+  "Seer":"https://apexlegends.wiki.gg/images/Portrait_Seer_square.png",
+  "Vantage":"https://apexlegends.wiki.gg/images/Portrait_Vantage_square.png",
+  "Sparrow":"https://apexlegends.wiki.gg/images/Portrait_Sparrow_square.png",
+  "Caustic":"https://apexlegends.wiki.gg/images/Portrait_Caustic_square.png",
+  "Wattson":"https://apexlegends.wiki.gg/images/Portrait_Wattson_square.png",
+  "Rampart":"https://apexlegends.wiki.gg/images/Portrait_Rampart_square.png",
+  "Catalyst":"https://apexlegends.wiki.gg/images/Portrait_Catalyst_square.png",
+  "Gibraltar":"https://apexlegends.wiki.gg/images/Portrait_Gibraltar_square.png",
+  "Lifeline":"https://apexlegends.wiki.gg/images/Portrait_Lifeline_square.png",
+  "Mirage":"https://apexlegends.wiki.gg/images/Portrait_Mirage_square.png",
+  "Loba":"https://apexlegends.wiki.gg/images/Portrait_Loba_square.png",
+  "Newcastle":"https://apexlegends.wiki.gg/images/Portrait_Newcastle_square.png",
+  "Conduit":"https://apexlegends.wiki.gg/images/Portrait_Conduit_square.png"
+};
+const COLORS = {Assault:"#e5553b",Skirmisher:"#d9970b",Recon:"#2f9bc2",Controller:"#8c6bd6",Support:"#2fa774"};
+const L = [
+["Bangalore","Assault",["Smoke Launcher","Fires a canister that turns into a smoke wall on impact. It can break doors."],["Double Time","Taking fire while sprinting gives a short burst of speed."],["Rolling Thunder","Calls in an artillery strike that creeps slowly across the area."]],
+["Fuse","Assault",["Knuckle Cluster","Launches a cluster bomb that keeps dropping small explosives that burst in mid-air."],["Grenadier","Carry an extra grenade per slot and throw faster, farther and more accurately."],["The Motherlode","Bombards a target area, surrounding it with a wall of flame."]],
+["Ash","Assault",["Arc Snare","Throws a snare that tethers and slows enemies it catches."],["Marauder’s Mercy","Quickly execute downed enemies; also highlights nearby death boxes."],["Phase Breach","Rips open a portal to a targeted spot and dashes you through it."]],
+["Mad Maggie","Assault",["Riot Drill","Fires a drill that burns enemies through obstacles."],["Warlord’s Ire","Highlights enemies you damage and speeds you up while holding a shotgun."],["Wrecking Ball","Throws a ball that lays speed-boosting pads and detonates near enemies."]],
+["Ballistic","Assault",["Whistler","Sends out a Whistler that homes in on nearby enemies."],["Sling","Holds a third weapon, which can be a crate weapon, and upgrades with your Legend upgrades."],["Tempest","Briefly boosts weapon performance for you and nearby allies."]],
+["Octane","Skirmisher",["Stim","Move 30% faster for six seconds. It costs health to use."],["Swift Mend","Slowly regenerates health over time."],["Launch Pad","Places a jump pad that anyone can use."]],
+["Pathfinder","Skirmisher",["Grappling Hook","Swing or zip to ledges and across gaps in a flash."],["Insider Knowledge","Scan survey beacons to see where the next ring will close."],["Zipline Gun","Fires a zipline that everyone can ride."]],
+["Wraith","Skirmisher",["Into the Void","Phase out briefly, becoming fast and untouchable."],["Voices from the Void","A voice warns you when danger is approaching."],["Dimensional Rift","Links two portals your squad (and enemies) can travel through."]],
+["Valkyrie","Skirmisher",["Missile Swarm","Fires mini-rockets that damage and distract enemies. You take no damage from them."],["VTOL Jets","Use jetpack jets to fly and hover."],["Skyward Dive","Launch yourself and your squad into the sky, then skydive to a new spot."]],
+["Revenant","Skirmisher",["Silence","Throws a device that damages enemies and disables their abilities."],["Stalker","Crouch-walk faster and climb higher."],["Forged Shadows","Drops a totem that shields you; lethal damage sends you back to it."]],
+["Horizon","Skirmisher",["Gravity Lift","Deploys a lift that carries anyone upward."],["Spacewalk","Gives extra control and speed in the air."],["Black Hole","Pulls enemies into a gravity well and damages them."]],
+["Alter","Skirmisher",["Void Passage","Opens a portal through walls that you can step through."],["Gift from the Rift","See death boxes through walls and take an item from them remotely."],["Void Nexus","Sets a nexus that lets your squad open portals back to it."]],
+["Axle","Skirmisher",["Nitro Gate","Throw a gate down and use it to launch into a high-speed slide. Allies and enemies can use it too."],["Drift","Gives Axle extra control while sliding."],["Kickstart","Deploys an enemy-seeking drone that knocks targets away on impact."]],
+["Bloodhound","Recon",["Eye of the Allfather","Briefly reveals hidden enemies, traps and clues through walls in front of you."],["Tracker","See the tracks enemies leave behind."],["Beast of the Hunt","Move faster and highlight enemy players."]],
+["Crypto","Recon",["Surveillance Drone","Pilot a drone to scout, mark enemies and hack objects from a distance."],["Neurolink","Teammates near you share what your drone detects."],["Drone EMP","Blasts an area to damage shields and slow enemies."]],
+["Seer","Recon",["Focus of Attention","Fires microdrones that reveal enemies in front of you and interrupt them."],["Heart Seeker","Hear and see nearby enemy heartbeats while aiming down sights."],["Exhibit","Creates a sphere that reveals any enemy who moves or shoots inside it."]],
+["Vantage","Recon",["Echo Relocation","Launches her companion bat, then zips you to it."],["Spotter’s Lens","Zoom to track enemy teams; tracking also charges her ultimate."],["Sniper’s Mark","Marks a target so her sniper shots deal extra damage."]],
+["Sparrow","Recon",["Not confirmed","I couldn’t verify his tactical."],["Double Jump","Jump a second time in mid-air."],["Stinger Bolt","Shoots an arrow into the ground that charges, then releases six damaging blasts that slow everyone, including him."]],
+["Caustic","Controller",["Nox Gas Trap","Drops canisters that release gas when shot or triggered by enemies."],["Nox Vision","See enemies through your gas."],["Nox Gas Grenade","Blankets a large area in gas. Ordnance and abilities can disrupt it."]],
+["Wattson","Controller",["Perimeter Security","Connect nodes into electrified fences that damage and slow enemies. Fences near doors electrify them."],["Spark of Genius","Ultimate Accelerants fully charge your ultimate."],["Interception Pylon","Places a pylon that destroys incoming ordnance and repairs shields."]],
+["Rampart","Controller",["Amped Cover","Builds a wall that boosts friendly bullets passing through it."],["Battle Modder","Larger magazines and faster reloads with LGMs and the minigun."],["Emplaced Minigun Sheila","Deploys a mounted minigun."]],
+["Catalyst","Controller",["Piercing Spikes","Fires spikes that stick to surfaces and slow enemies who touch them."],["Barricade","Reinforces doors with ferrofluid."],["Dark Veil","Raises a ferrofluid wall that slows and blinds enemies and cuts bullet damage by 50%."]],
+["Gibraltar","Support",["Dome of Protection","Creates a dome shield that blocks attacks."],["Gun Shield","Aiming down sights deploys a shield that absorbs damage."],["Defensive Bombardment","Marks a spot for a bombardment that encircles the area."]],
+["Lifeline","Support",["D.O.C. Heal Drone","A drone follows you or an ally and heals everyone nearby."],["Combat Medic","Revive allies faster and use healing items quicker."],["Care Package","Calls in a drop of high-tier gear."]],
+["Mirage","Support",["Psyche Out","Sends a holographic decoy out to confuse enemies."],["Encore","Leaves a decoy when knocked down and cloaks while reviving."],["Life of the Party","Spawns a team of decoys while you turn invisible."]],
+["Loba","Support",["Burglar’s Best Friend","Throws a bracelet and teleports to where it lands."],["Eye for Quality","Spot high-tier loot through walls."],["Black Market Boutique","Opens a shop that lets you and allies grab nearby items."]],
+["Newcastle","Support",["Mobile Shield","Throws a shield to protect an ally or a downed teammate."],["Retrieve the Wounded","Drag and shield downed teammates."],["Castle Wall","Slams down a tall barrier that blocks enemies."]],
+["Conduit","Support",["Radiant Transfer","Fires a pulse that restores ally shields and damages enemy shields."],["Savior’s Speed","Move faster to help allies in trouble."],["Energy Barricade","Places a barrier that blocks bullets."]]
+];
+const bar=document.getElementById("bar"),grid=document.getElementById("grid");let cls="All",q="";
+const search=Object.assign(document.createElement("input"),{type:"search",placeholder:"Search Legends or abilities",ariaLabel:"Search"});
+search.addEventListener("input",e=>{q=e.target.value.toLowerCase();draw();});
+["All",...Object.keys(COLORS)].forEach(c=>{const b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",c==="All");b.onclick=()=>{cls=c;[...bar.querySelectorAll("button")].forEach(x=>x.setAttribute("aria-pressed",x===b));draw();};bar.append(b);});
+bar.append(search);
+const esc=s=>s.replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]));
+function draw(){const rows=L.filter(l=>(cls==="All"||l[1]===cls)&&JSON.stringify(l).toLowerCase().includes(q));grid.innerHTML=rows.map(l=>{const[n,c,...ab]=l,col=COLORS[c];const pic=IMG[n]?'<img src="'+esc(IMG[n])+'" alt="'+esc(n)+' portrait" loading="lazy" decoding="async">':n[0];const kinds=["Tactical","Passive","Ultimate"];return '<article class="card" style="--c:'+col+'"><div class="head"><div class="pic">'+pic+'</div><div><h2>'+esc(n)+'</h2><div class="cls">'+c+'</div></div></div><dl>'+ab.map((a,i)=>'<dt>'+esc(a[0])+'<small>'+kinds[i]+'</small></dt><dd>'+esc(a[1])+'</dd>').join("")+'</dl></article>';}).join("")||'<p class="empty">No Legends match. Clear the search or pick another class.</p>';}
+draw();
+</script>
+</body>
+</html>
